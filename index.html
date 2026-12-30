@@ -33,6 +33,11 @@ const $=s=>document.querySelector(s), money=n=>'₹'+Number(n||0).toLocaleString
 let db={business:{name:'Your Business',address:'Business address',phone:'',email:'',gstin:'',currency:'INR'},customers:[],products:[],invoices:[],expenses:[],payments:[],fees:[]},page='dashboard',sb=null,cloud=false;
 function load(){try{db={...db,...JSON.parse(localStorage.getItem('ledgerx-db')||'{}')}}catch(e){}}
 let cloudSession=null, saveTimer=null, activeOrg=null, membership=null, realtimeChannel=null, syncingRemote=false;
+// LedgerX Supabase project configuration (publishable key is intended for browser use; protect data with RLS).
+const LEDGERX_SUPABASE_URL='https://ergpcvvzfecvpotnyrtu.supabase.co';
+const LEDGERX_SUPABASE_KEY='sb_publishable_qeD0AXkAC_hYoxXEp2jvbQ_rgcfN8AF';
+localStorage.setItem('bl-supabase-url',LEDGERX_SUPABASE_URL);
+localStorage.setItem('bl-supabase-key',LEDGERX_SUPABASE_KEY);
 const roleRank={viewer:0,staff:1,accountant:2,admin:3,owner:4};
 function canWrite(){return !cloudSession || (membership && roleRank[membership.role]>=roleRank.staff)}
 function requireWrite(){if(!canWrite()){toast('Your workspace role is read-only');return false}return true}
